@@ -3,7 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Розклад 10-В</title>
+<title>Розклад</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600&family=Inter:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#e9dcc3;--card:#f5ebd7;--ink:#3b2a1c;--mute:#7d6a53;--line:#d6c3a1;--accent:#a9622c;--soft:#ecd9b8;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -41,7 +43,7 @@ h1{font:600 34px/1.1 Fraunces,Georgia,serif;margin:0}
 .brk::before{content:"";width:16px;height:1px;background:var(--line)}
 .brk.now{color:var(--accent);font-weight:500}
 .brk.now::before{background:var(--accent)}
-.corner{z-index:2;position:fixed;right:12px;bottom:calc(10px + env(safe-area-inset-bottom,0px));font-size:11px;color:var(--mute);opacity:.75;text-decoration:none;background:var(--bg);padding:3px 8px;border-radius:8px;border:1px solid var(--line)}
+.corner{z-index:2;position:fixed;left:12px;bottom:calc(10px + env(safe-area-inset-bottom,0px));font-size:11px;color:var(--mute);opacity:.75;text-decoration:none;background:var(--bg);padding:3px 8px;border-radius:8px;border:1px solid var(--line)}
 .corner:hover{opacity:1;color:var(--accent)}
 .pick{display:flex;align-items:center;gap:12px;margin-bottom:14px}
 .pick select{font:500 15px Inter,sans-serif;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:9px 12px}
@@ -52,14 +54,14 @@ h1{font:600 34px/1.1 Fraunces,Georgia,serif;margin:0}
 <svg class="deco" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="p" width="280" height="280" patternUnits="userSpaceOnUse"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><g transform="translate(30 50) rotate(-12)"><path d="M0 0Q14-6 28 2V32Q14 24 0 30Z"/><path d="M28 2Q42-6 56 0V30Q42 24 28 32Z"/></g><g transform="translate(170 40) rotate(35)"><path d="M0 0H8V46L4 54L0 46Z"/><path d="M0 10H8"/></g><g transform="translate(95 160) rotate(10)"><path d="M0 28C0 10 4 4 14 4C24 4 28 10 28 28Z"/><path d="M-3 28H31M10 32Q14 38 18 32M14 4V0"/></g><g transform="translate(200 200) rotate(14) scale(.8)"><path d="M0 0Q14-6 28 2V32Q14 24 0 30Z"/><path d="M28 2Q42-6 56 0V30Q42 24 28 32Z"/></g><g transform="translate(30 215) rotate(-30) scale(.9)"><path d="M0 0H8V46L4 54L0 46Z"/><path d="M0 10H8"/></g></g></pattern></defs><rect width="100%" height="100%" fill="url(#p)"/></svg>
 <div class="notice">Це не офіційний розклад школи, а лише розклад уроків у зручнішому форматі. Він може не оновлюватись кілька днів, якщо в розкладі будуть зміни.</div>
 <main>
-<h1>Розклад 10-В</h1>
+<h1 id="ttl">Розклад</h1>
 <p class="sub">Рівненський ліцей №12</p>
 <div class="pick"><select id="cls" aria-label="Клас"></select><span class="upd" id="upd"></span></div>
 <div class="status" id="status"></div>
 <div class="tabs" id="tabs"></div>
 <div id="list"></div>
 </main>
-<a class="corner" href="https://client.rozklad.org/files/rozklad/rr/r_2122.html" target="_blank" rel="noopener">Офіційний розклад ↗</a>
+<a class="corner" href="https://client.rozklad.org/files/rozklad/rr/r_2122.html" target="_blank" rel="noopener noreferrer">Офіційний розклад ↗</a>
 <script>
 const API="/.netlify/functions/rozklad";
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -80,6 +82,8 @@ function state(i){
   return r;
 }
 function render(){
+  const cn=DATA.classes.find(x=>x.id===cls);const T0="Розклад "+(cn?cn.name:"");
+  document.getElementById("ttl").textContent=T0;document.title=T0;
   const tabs=document.getElementById("tabs");
   tabs.innerHTML=DN.map((d,i)=>`<button class="${i===sel?"on":""} ${i===ti?"today":""}" data-i="${i}">${d}</button>`).join("");
   tabs.querySelectorAll("button").forEach(b=>b.onclick=()=>{sel=+b.dataset.i;render()});
